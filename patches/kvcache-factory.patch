@@ -1,0 +1,119 @@
+diff --git a/eval.py b/eval.py
+index 2f44c65..14c50ae 100644
+--- a/eval.py
++++ b/eval.py
+@@ -112,7 +112,7 @@ if __name__ == '__main__':
+             try:
+                 args.method = method
+                 args.dataset = dataset
+-                args.eval_file = os.path.join(args.results_dir,dataset,f"{method}.json")
++                args.eval_file = os.path.join(args.results_dir,dataset,f"{method.lower()}.json")
+                 
+                 # try:
+                 
+@@ -141,6 +141,8 @@ if __name__ == '__main__':
+                         all_classes = data["all_classes"]
+                         if "length" in data:
+                             lengths.append(data["length"])
++                if not predictions:
++                    raise FileNotFoundError(args.eval_file)
+                 if args.longbench_e:
+                     score = scorer_e(args.dataset, predictions, answers, lengths, all_classes)
+                 else:
+diff --git a/pyramidkv/pyramidkv_utils.py b/pyramidkv/pyramidkv_utils.py
+index 0595858..cdd8593 100644
+--- a/pyramidkv/pyramidkv_utils.py
++++ b/pyramidkv/pyramidkv_utils.py
+@@ -827,24 +827,22 @@ class H2OKVCluster():
+         if q_len < self.max_capacity_prompt:
+             return key_states, value_states
+         else:
+-            attn_weights = torch.matmul(query_states, key_states.transpose(2, 3)) / math.sqrt(head_dim)
+-            mask = torch.full((q_len, q_len), torch.finfo(attn_weights.dtype).min, device=attn_weights.device)
+-            mask_cond = torch.arange(mask.size(-1), device=attn_weights.device)
+-            mask.masked_fill_(mask_cond < (mask_cond + 1).view(mask.size(-1), 1), 0)
+-            mask = mask.to(attn_weights.device)
+-            attention_mask = mask[None, None, :, :]
+-
+-            attn_weights += attention_mask
+-
+-            attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query_states.dtype)
+-            attn_weights_sum = attn_weights[:, :, :, : -self.window_size].sum(dim = -2)
+-            # if self.pooling == 'avgpool':
+-            #     attn_cache = F.avg_pool1d(attn_weights_sum, kernel_size = self.kernel_size, padding=self.kernel_size//2, stride=1)
+-            # elif self.pooling == 'maxpool':
+-            #     attn_cache = F.max_pool1d(attn_weights_sum, kernel_size = self.kernel_size, padding=self.kernel_size//2, stride=1)
+-            # else:
+-            #     raise ValueError('Pooling method not supported')
+-            attn_cache = attn_weights_sum
++            n_past = q_len - self.window_size
++            # Chunked accumulation (see _update_kv_kv_head): avoid O(L^2) memory.
++            attn_weights_sum = torch.zeros(bsz, num_heads, n_past, dtype=torch.float32, device=query_states.device)
++            key_t = key_states.transpose(2, 3)
++            key_pos = torch.arange(q_len, device=query_states.device)
++            chunk_size = 256
++            for q_start in range(0, q_len, chunk_size):
++                q_end = min(q_start + chunk_size, q_len)
++                q_chunk = query_states[:, :, q_start:q_end, :]
++                scores = torch.matmul(q_chunk, key_t) / math.sqrt(head_dim)
++                q_pos = torch.arange(q_start, q_end, device=query_states.device)
++                causal = (key_pos[None, :] <= q_pos[:, None])[None, None, :, :]
++                scores = scores.masked_fill(~causal, torch.finfo(scores.dtype).min)
++                probs = nn.functional.softmax(scores, dim=-1, dtype=torch.float32).to(query_states.dtype)
++                attn_weights_sum += probs[:, :, :, :n_past].to(torch.float32).sum(dim=-2)
++            attn_cache = attn_weights_sum.to(query_states.dtype)
+             indices = attn_cache.topk(self.max_capacity_prompt - self.window_size, dim=-1).indices
+             indices = indices.unsqueeze(-1).expand(-1, -1, -1, head_dim)
+ 
+@@ -876,15 +874,29 @@ class H2OKVCluster():
+         if q_len < self.max_capacity_prompt:
+             return key_states, value_states
+ 
+-        key_rep = repeat_kv(key_states, groups)
+-        attn_weights = torch.matmul(query_states, key_rep.transpose(2, 3)) / math.sqrt(head_dim)
+-        mask = torch.full((q_len, q_len), torch.finfo(attn_weights.dtype).min, device=attn_weights.device)
+-        mask_cond = torch.arange(mask.size(-1), device=attn_weights.device)
+-        mask.masked_fill_(mask_cond < (mask_cond + 1).view(mask.size(-1), 1), 0)
+-        attn_weights += mask[None, None, :, :]
+-
+-        attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query_states.dtype)
+-        attn_weights_sum = attn_weights[:, :, :, : -self.window_size].sum(dim=-2)
++        key_rep_t = repeat_kv(key_states, groups).transpose(2, 3)
++
++        n_past = q_len - self.window_size
++        # Chunked accumulation over the query dimension: the original code
++        # materialized a full [heads, q_len, q_len] attention-score matrix
++        # (O(L^2) memory) which OOMs on long sequences. We instead accumulate
++        # the per-key attention mass query-by-chunk, keeping peak memory O(L).
++        attn_weights_sum = torch.zeros(
++            query_states.shape[0], query_states.shape[1], n_past,
++            dtype=torch.float32, device=query_states.device)
++        key_pos = torch.arange(q_len, device=query_states.device)
++        chunk_size = 256
++        for q_start in range(0, q_len, chunk_size):
++            q_end = min(q_start + chunk_size, q_len)
++            q_chunk = query_states[:, :, q_start:q_end, :]
++            scores = torch.matmul(q_chunk, key_rep_t) / math.sqrt(head_dim)  # [bsz, heads, chunk, q_len]
++            q_pos = torch.arange(q_start, q_end, device=query_states.device)
++            causal = (key_pos[None, :] <= q_pos[:, None])[None, None, :, :]
++            scores = scores.masked_fill(~causal, torch.finfo(scores.dtype).min)
++            probs = nn.functional.softmax(scores, dim=-1, dtype=torch.float32).to(query_states.dtype)
++            attn_weights_sum += probs[:, :, :, :n_past].to(torch.float32).sum(dim=-2)
++
++        attn_weights_sum = attn_weights_sum.to(query_states.dtype)
+         attn_cache = _reduce_group_scores(attn_weights_sum, groups, self.gqa_score_agg)
+         return _select_topk_kv(key_states, value_states, attn_cache,
+                                self.max_capacity_prompt - self.window_size, self.window_size, self.merge)
+diff --git a/run_longbench.py b/run_longbench.py
+index 4e39182..6a1180e 100644
+--- a/run_longbench.py
++++ b/run_longbench.py
+@@ -273,7 +273,7 @@ def main(args):
+         
+         # HeadInfer is a lossless offloading method: it has no compression
+         # budget/window to configure, so it skips this block entirely.
+-        if args.method != "FullKV" and args.method.lower() != "headinfer":
++        if args.method.lower() != "fullkv" and args.method.lower() != "headinfer":
+             if args.method.lower() in ["snapkv","pyramidkv","h2o","cam", "l2norm", "adakv", "headkv", "think"]:
+                 window_sizes = 8
+             elif args.method.lower() in ["streamingllm"]:

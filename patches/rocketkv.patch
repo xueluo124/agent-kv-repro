@@ -1,0 +1,276 @@
+diff --git a/config/pipeline_config/longbench/llama3.1-8b-instruct.json b/config/pipeline_config/longbench/llama3.1-8b-instruct.json
+index e5b8992..dbdd258 100644
+--- a/config/pipeline_config/longbench/llama3.1-8b-instruct.json
++++ b/config/pipeline_config/longbench/llama3.1-8b-instruct.json
+@@ -1,7 +1,7 @@
+ {
+     "pipeline_params": {
+-        "model_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+-        "tokenizer_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
++        "model_name": "/workspace/models/Llama-3.1-8B-Instruct",
++        "tokenizer_name": "/workspace/models/Llama-3.1-8B-Instruct",
+         "chat_template": "llama3",
+         "model_max_len": 127500,
+         "fattn": true,
+diff --git a/config/pipeline_config/scbench/llama3.1-8b-instruct.json b/config/pipeline_config/scbench/llama3.1-8b-instruct.json
+index e5b8992..dbdd258 100644
+--- a/config/pipeline_config/scbench/llama3.1-8b-instruct.json
++++ b/config/pipeline_config/scbench/llama3.1-8b-instruct.json
+@@ -1,7 +1,7 @@
+ {
+     "pipeline_params": {
+-        "model_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+-        "tokenizer_name": "meta-llama/Meta-Llama-3.1-8B-Instruct",
++        "model_name": "/workspace/models/Llama-3.1-8B-Instruct",
++        "tokenizer_name": "/workspace/models/Llama-3.1-8B-Instruct",
+         "chat_template": "llama3",
+         "model_max_len": 127500,
+         "fattn": true,
+diff --git a/pipeline/baseline/eval_longbench.py b/pipeline/baseline/eval_longbench.py
+index 35f2ee1..ade673b 100644
+--- a/pipeline/baseline/eval_longbench.py
++++ b/pipeline/baseline/eval_longbench.py
+@@ -116,14 +116,16 @@ from tqdm import tqdm
+ import eval.longbench_utils.eval_long_bench as longbench_eval
+ 
+ import torch
++import time
+ import inference as inference
+ from pipeline.model_utils import build_chat, post_process
+ from transformers import AutoModelForCausalLM, AutoTokenizer
+ from eval.longbench_utils.eval_long_bench import load_data
+ 
+ 
+-def get_pred(model, tokenizer, data, device, pipeline_params, eval_params):
++def get_pred(model, tokenizer, data, device, pipeline_params, eval_params, output_dir=None):
+     preds = []
++    metrics = []
+     for json_obj in tqdm(data):
+         prompt = eval_params['instruction'].format(**json_obj)
+ 
+@@ -139,9 +141,36 @@ def get_pred(model, tokenizer, data, device, pipeline_params, eval_params):
+         input = tokenizer(prompt, truncation=False, return_tensors="pt").to(device)
+         context_length = input.input_ids.shape[-1]
+ 
++        torch.cuda.reset_peak_memory_stats()
++        _t = time.perf_counter()
+         pred = inference.batch_generate(input.input_ids, model, tokenizer, eval_params['max_new_tokens'])[0]
++        total_time_s = time.perf_counter() - _t
++        peak_mem_gb = torch.cuda.max_memory_allocated() / (1024 ** 3)
+         pred = post_process(pred, pipeline_params['chat_template'])
+         preds.append({"pred": pred, "answers": json_obj["answers"], "all_classes": json_obj["all_classes"], "length": json_obj["length"]})
++        metrics.append({
++            'dataset': eval_params['dataset'],
++            'method': 'baseline',
++            'token_budget': None,
++            'input_len': context_length,
++            'max_seq_len': context_length + eval_params['max_new_tokens'],
++            'compression_ratio': 1.0,
++            'prompt_budget': None,
++            'topk': None,
++            'prefill_time_s': None,
++            'decode_time_s': None,
++            'total_time_s': round(total_time_s, 4),
++            'n_decode_tokens': None,
++            'n_prefill_tokens': context_length,
++            'peak_mem_gb': round(peak_mem_gb, 4),
++        })
++
++    if output_dir:
++        os.makedirs(output_dir, exist_ok=True)
++        metrics_path = os.path.join(output_dir, f"metrics_baseline_{eval_params['dataset']}.json")
++        with open(metrics_path, "w") as f:
++            json.dump(metrics, f, indent=2)
++        print(f"[metrics] {len(metrics)} samples -> {metrics_path}", flush=True)
+ 
+     return preds
+ 
+@@ -154,7 +183,7 @@ def eval_longbench(config):
+ 
+     model, tokenizer = inference.initialize_model_tokenizer(pipeline_params=config['pipeline_params'])
+     model.eval()
+-    preds= get_pred(model, tokenizer, data, device, pipeline_params, eval_params)
++    preds= get_pred(model, tokenizer, data, device, pipeline_params, eval_params, output_dir=config['management']['output_folder_dir'])
+ 
+     out_path = os.path.join(config['management']['output_folder_dir'], 'pred')
+     out_path = os.path.join(out_path, pipeline_params['method'])
+diff --git a/pipeline/baseline/main.py b/pipeline/baseline/main.py
+index ada8e7d..21497e3 100644
+--- a/pipeline/baseline/main.py
++++ b/pipeline/baseline/main.py
+@@ -119,7 +119,8 @@ os.chdir(base_dir)
+ 
+ from config.access_tokens import hf_access_token
+ from huggingface_hub import login
+-login(token=hf_access_token)
++# xule: 用本地模型路径，跳过 HF 登录（空 token 会报错/卡交互）
++# login(token=hf_access_token)
+ 
+ from eval.longbench_utils.constants import LONGBENCH_E_DATASET, LONGBENCH_DATASET
+ import pipeline.main_utils as main_utils
+@@ -181,6 +182,10 @@ else:
+ 
+ 
+ 
++peak_mem_gb = torch.cuda.max_memory_allocated() / (1024 ** 3)
++config['management']['peak_mem_gb'] = round(peak_mem_gb, 3)
++logger.info(f'peak mem: {peak_mem_gb} GB')
++
+ end_time = datetime.datetime.now(ct_timezone)
+ main_utils.register_exp_time(start_time, end_time, config)
+ main_utils.register_output_config(config)
+diff --git a/pipeline/inf_stream_llm/eval_longbech.py b/pipeline/inf_stream_llm/eval_longbech.py
+index 3e8af6a..17871b0 100644
+--- a/pipeline/inf_stream_llm/eval_longbech.py
++++ b/pipeline/inf_stream_llm/eval_longbech.py
+@@ -126,7 +126,8 @@ def eval_longbech(config):
+     model, tokenizer = inf_llm.initialize_model_tokenizer(pipeline_config=pipeline_params)
+     preds = infllm_utils.get_pred(
+                                 model, tokenizer, data,
+-                                eval_params, pipeline_params)
++                                eval_params, pipeline_params,
++                                output_dir=config['management']['output_folder_dir'])
+ 
+     out_path = os.path.join(config['management']['output_folder_dir'], 'pred')
+     out_path = os.path.join(out_path, pipeline_params['method'])
+diff --git a/pipeline/inf_stream_llm/inf_llm/utils/greedy_search.py b/pipeline/inf_stream_llm/inf_llm/utils/greedy_search.py
+index 74a294e..f8a518a 100644
+--- a/pipeline/inf_stream_llm/inf_llm/utils/greedy_search.py
++++ b/pipeline/inf_stream_llm/inf_llm/utils/greedy_search.py
+@@ -105,6 +105,7 @@
+ # =======================================================================
+ 
+ import torch
++import time
+ 
+ class GreedySearch:
+     def __init__(self, model, tokenizer):
+@@ -150,9 +151,15 @@ class GreedySearch:
+         past_key_values = self.past_kv
+         if output:
+             output_text = ""
+-        
++        # xule: timing instrumentation for overhead-vs-benefit ablation
++        self.prefill_time = 0.0
++        self.decode_time = 0.0
++        self.n_decode_tokens = 0
++        self.n_prefill_tokens = length
++
+         for i in range(max_length + 1):
+             if i == 0:
++                _t = time.perf_counter()
+                 if chunk_size is None:
+                     chunk_size = input_ids.size(1)
+                 for st in range(0, input_ids.size(1) - 1, chunk_size):
+@@ -176,7 +183,9 @@ class GreedySearch:
+                     past_key_values = past_key_values
+                 )
+                 logits, past_key_values = out.logits, out.past_key_values
++                self.prefill_time += time.perf_counter() - _t
+             else:
++                _t = time.perf_counter()
+                 out = self.model(
+                     input_ids = input_ids[:, -1:],
+                     attention_mask = attention_mask,
+@@ -186,6 +195,8 @@ class GreedySearch:
+                     return_dict = True
+                 )
+                 logits, past_key_values = out.logits, out.past_key_values
++                self.decode_time += time.perf_counter() - _t
++                self.n_decode_tokens += 1
+ 
+             logits = logits[:, -1, :]
+             word = logits.argmax(dim=-1)
+diff --git a/pipeline/inf_stream_llm/infllm_utils.py b/pipeline/inf_stream_llm/infllm_utils.py
+index 5e54d61..9c4cf0e 100644
+--- a/pipeline/inf_stream_llm/infllm_utils.py
++++ b/pipeline/inf_stream_llm/infllm_utils.py
+@@ -105,6 +105,7 @@
+ # =======================================================================
+ 
+ import os
++import json
+ from tqdm import tqdm
+ from eval.longbench_utils.constants import LONGBENCH_DATASET
+ from pipeline.model_utils import build_chat
+@@ -161,9 +162,11 @@ def get_pred(
+     model, tokenizer, data,
+     eval_params, pipeline_params,
+     truncation: str = None, rank: int = None, 
+-    world_size: int = None, verbose: bool = False
++    world_size: int = None, verbose: bool = False,
++    output_dir: str = None
+ ):
+     preds = []
++    metrics = []
+     data = list(data)
+ 
+     if world_size is not None:
+@@ -211,13 +214,30 @@ def get_pred(
+                        tokenizer
+         )
+ 
++        torch.cuda.reset_peak_memory_stats()
+         output = searcher.generate(
+             input_ids = tokenized_prompt,
+             max_length=eval_params['max_new_tokens'],
+             chunk_size=pipeline_params.get('chunk_size'),
+             extra_end_token_ids=extra_end_token_ids
+         )
++        peak_mem_gb = torch.cuda.max_memory_allocated() / (1024 ** 3)
+         pred = post_process(output[0], pipeline_params['chat_template'], eval_params['dataset'])
++        metrics.append({
++            'dataset': eval_params['dataset'],
++            'method': pipeline_params['method'],
++            'token_budget': pipeline_params['token_budget'],
++            'input_len': len(tokenized_prompt),
++            'max_seq_len': max_seq_len,
++            'compression_ratio': pipeline_params.get('compression_ratio', 1.0),
++            'prompt_budget': pipeline_params.get('prompt_budget', None),
++            'topk': pipeline_params.get('topk', None),
++            'prefill_time_s': round(searcher.prefill_time, 4),
++            'decode_time_s': round(searcher.decode_time, 4),
++            'n_decode_tokens': searcher.n_decode_tokens,
++            'n_prefill_tokens': searcher.n_prefill_tokens,
++            'peak_mem_gb': round(peak_mem_gb, 4),
++        })
+         if eval_params["dataset"] == "magic_city_number_retrieval" or eval_params["dataset"] == 'passkey_retrieval':
+             preds.append({"pred": pred})
+         elif evaluating_ruler:
+@@ -242,4 +262,11 @@ def get_pred(
+             logger.info("Answer:", json_obj["answers"])
+             logger.info("")
+ 
++    if output_dir:
++        os.makedirs(output_dir, exist_ok=True)
++        metrics_path = os.path.join(output_dir, f"metrics_{pipeline_params['method']}_{eval_params['dataset']}_budget_{pipeline_params['token_budget']}.json")
++        with open(metrics_path, "w") as f:
++            json.dump(metrics, f, indent=2)
++        print(f"[metrics] {len(metrics)} samples -> {metrics_path}", flush=True)
++
+     return preds
+diff --git a/pipeline/inf_stream_llm/main.py b/pipeline/inf_stream_llm/main.py
+index aab4fc4..7a7487d 100644
+--- a/pipeline/inf_stream_llm/main.py
++++ b/pipeline/inf_stream_llm/main.py
+@@ -119,7 +119,8 @@ os.chdir(base_dir)
+ 
+ from config.access_tokens import hf_access_token
+ from huggingface_hub import login
+-login(token=hf_access_token)
++# xule: 用本地模型路径，跳过 HF 登录（空 token 会报错/卡交互）
++# login(token=hf_access_token)
+ 
+ from eval.longbench_utils.constants import LONGBENCH_E_DATASET, LONGBENCH_DATASET
+ import pipeline.main_utils as main_utils
+@@ -180,6 +181,10 @@ else:
+ 
+ 
+ 
++peak_mem_gb = torch.cuda.max_memory_allocated() / (1024 ** 3)
++config['management']['peak_mem_gb'] = round(peak_mem_gb, 3)
++logger.info(f'peak mem: {peak_mem_gb} GB')
++
+ end_time = datetime.datetime.now(ct_timezone)
+ main_utils.register_exp_time(start_time, end_time, config)
+ main_utils.register_output_config(config)

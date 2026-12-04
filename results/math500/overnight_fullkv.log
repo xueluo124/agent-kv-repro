@@ -1,0 +1,487 @@
+Loading weights:   0%|          | 0/443 [00:00<?, ?it/s]Loading weights:   0%|          | 1/443 [00:00<03:52,  1.90it/s]Loading weights:   0%|          | 2/443 [00:00<03:08,  2.34it/s]Loading weights:   2%|▏         | 9/443 [00:00<00:32, 13.43it/s]Loading weights:   4%|▎         | 16/443 [00:01<00:18, 22.49it/s]Loading weights:   6%|▌         | 26/443 [00:01<00:11, 35.75it/s]Loading weights:   7%|▋         | 32/443 [00:01<00:10, 39.43it/s]Loading weights:   9%|▊         | 38/443 [00:01<00:09, 40.63it/s]Loading weights:  11%|█         | 48/443 [00:01<00:07, 50.59it/s]Loading weights:  12%|█▏        | 54/443 [00:01<00:08, 47.79it/s]Loading weights:  14%|█▎        | 60/443 [00:01<00:07, 50.13it/s]Loading weights:  16%|█▌        | 70/443 [00:02<00:06, 57.31it/s]Loading weights:  17%|█▋        | 77/443 [00:02<00:06, 60.28it/s]Loading weights:  19%|█▉        | 84/443 [00:02<00:06, 52.94it/s]Loading weights:  21%|██        | 93/443 [00:02<00:06, 57.16it/s]Loading weights:  23%|██▎       | 103/443 [00:02<00:05, 60.79it/s]Loading weights:  25%|██▍       | 110/443 [00:02<00:05, 59.87it/s]Loading weights:  26%|██▋       | 117/443 [00:02<00:06, 53.26it/s]Loading weights:  28%|██▊       | 126/443 [00:03<00:05, 56.61it/s]Loading weights:  31%|███       | 136/443 [00:03<00:05, 60.04it/s]Loading weights:  32%|███▏      | 143/443 [00:03<00:05, 59.32it/s]Loading weights:  34%|███▎      | 149/443 [00:03<00:05, 50.90it/s]Loading weights:  36%|███▌      | 159/443 [00:03<00:04, 57.90it/s]Loading weights:  38%|███▊      | 168/443 [00:03<00:04, 60.79it/s]Loading weights:  40%|███▉      | 175/443 [00:03<00:04, 60.85it/s]Loading weights:  41%|████      | 182/443 [00:03<00:04, 54.56it/s]Loading weights:  43%|████▎     | 192/443 [00:04<00:04, 60.16it/s]Loading weights:  46%|████▌     | 202/443 [00:04<00:03, 64.22it/s]Loading weights:  47%|████▋     | 209/443 [00:04<00:03, 63.66it/s]Loading weights:  49%|████▉     | 216/443 [00:04<00:03, 58.37it/s]Loading weights:  51%|█████     | 224/443 [00:04<00:03, 63.53it/s]Loading weights:  52%|█████▏    | 231/443 [00:04<00:03, 58.38it/s]Loading weights:  54%|█████▎    | 238/443 [00:04<00:03, 51.74it/s]Loading weights:  56%|█████▌    | 247/443 [00:05<00:03, 56.36it/s]Loading weights:  58%|█████▊    | 256/443 [00:05<00:03, 59.05it/s]Loading weights:  59%|█████▉    | 263/443 [00:05<00:03, 58.01it/s]Loading weights:  61%|██████    | 269/443 [00:05<00:03, 55.48it/s]Loading weights:  63%|██████▎   | 279/443 [00:05<00:02, 60.26it/s]Loading weights:  65%|██████▍   | 286/443 [00:05<00:02, 59.99it/s]Loading weights:  66%|██████▌   | 293/443 [00:05<00:02, 54.12it/s]Loading weights:  68%|██████▊   | 301/443 [00:05<00:02, 59.89it/s]Loading weights:  70%|██████▉   | 308/443 [00:06<00:02, 59.59it/s]Loading weights:  71%|███████   | 315/443 [00:06<00:02, 53.54it/s]Loading weights:  73%|███████▎  | 324/443 [00:06<00:02, 57.82it/s]Loading weights:  75%|███████▌  | 334/443 [00:06<00:01, 62.60it/s]Loading weights:  77%|███████▋  | 341/443 [00:06<00:01, 61.49it/s]Loading weights:  79%|███████▊  | 348/443 [00:06<00:01, 52.30it/s]Loading weights:  81%|████████  | 357/443 [00:06<00:01, 56.16it/s]Loading weights:  83%|████████▎ | 367/443 [00:07<00:01, 60.70it/s]Loading weights:  84%|████████▍ | 374/443 [00:07<00:01, 60.47it/s]Loading weights:  86%|████████▌ | 381/443 [00:07<00:01, 53.81it/s]Loading weights:  88%|████████▊ | 389/443 [00:07<00:00, 58.72it/s]Loading weights:  89%|████████▉ | 396/443 [00:07<00:00, 58.68it/s]Loading weights:  91%|█████████ | 403/443 [00:07<00:00, 51.82it/s]Loading weights:  93%|█████████▎| 412/443 [00:07<00:00, 55.56it/s]Loading weights:  95%|█████████▌| 422/443 [00:08<00:00, 60.22it/s]Loading weights:  97%|█████████▋| 429/443 [00:08<00:00, 57.24it/s]Loading weights:  98%|█████████▊| 435/443 [00:08<00:00, 51.16it/s]Loading weights: 100%|██████████| 443/443 [00:08<00:00, 52.59it/s]
+[math500] 500 samples | fullkv
+  [0/500] score=1.0 gen=1524 wall=58.19s
+  [1/500] score=0.0 gen=2048 wall=73.36s
+  [2/500] score=0.0 gen=1228 wall=44.4s
+  [3/500] score=1.0 gen=1187 wall=45.34s
+  [4/500] score=1.0 gen=2048 wall=74.95s
+  [5/500] score=1.0 gen=1219 wall=44.96s
+  [6/500] score=1.0 gen=2048 wall=78.84s
+  [7/500] score=0.0 gen=2048 wall=76.34s
+  [8/500] score=1.0 gen=1066 wall=38.72s
+  [9/500] score=0.0 gen=2048 wall=73.29s
+  [10/500] score=0.0 gen=2048 wall=72.68s
+  [11/500] score=0.0 gen=2048 wall=74.24s
+  [12/500] score=0.0 gen=2048 wall=75.97s
+  [13/500] score=1.0 gen=714 wall=26.34s
+  [14/500] score=1.0 gen=1348 wall=48.77s
+  [15/500] score=0.0 gen=2048 wall=74.39s
+  [16/500] score=1.0 gen=2045 wall=73.94s
+  [17/500] score=0.0 gen=2048 wall=75.58s
+  [18/500] score=0.0 gen=2048 wall=77.36s
+  [19/500] score=0.0 gen=2048 wall=73.43s
+  [20/500] score=1.0 gen=671 wall=25.03s
+  [21/500] score=0.0 gen=2048 wall=76.89s
+  [22/500] score=1.0 gen=1436 wall=51.59s
+  [23/500] score=0.0 gen=1450 wall=52.76s
+  [24/500] score=1.0 gen=2048 wall=78.29s
+  [25/500] score=0.0 gen=2048 wall=76.47s
+  [26/500] score=0.0 gen=2048 wall=77.11s
+  [27/500] score=1.0 gen=1303 wall=50.32s
+  [28/500] score=1.0 gen=1334 wall=49.7s
+  [29/500] score=1.0 gen=1070 wall=41.21s
+  [30/500] score=1.0 gen=1856 wall=71.09s
+  [31/500] score=0.0 gen=868 wall=31.48s
+  [32/500] score=0.0 gen=2048 wall=74.76s
+  [33/500] score=0.0 gen=2048 wall=74.51s
+  [34/500] score=1.0 gen=1932 wall=71.19s
+  [35/500] score=1.0 gen=1856 wall=68.02s
+  [36/500] score=0.0 gen=2048 wall=75.85s
+  [37/500] score=1.0 gen=1149 wall=44.19s
+  [38/500] score=1.0 gen=889 wall=34.63s
+  [39/500] score=1.0 gen=1844 wall=69.02s
+  [40/500] score=1.0 gen=672 wall=25.72s
+  [41/500] score=0.0 gen=2048 wall=73.92s
+  [42/500] score=1.0 gen=1552 wall=57.18s
+  [43/500] score=0.0 gen=2048 wall=74.49s
+  [44/500] score=1.0 gen=1357 wall=51.79s
+  [45/500] score=1.0 gen=1531 wall=58.35s
+  [46/500] score=0.0 gen=2048 wall=77.72s
+  [47/500] score=1.0 gen=1690 wall=62.85s
+  [48/500] score=0.0 gen=1012 wall=37.93s
+  [49/500] score=1.0 gen=962 wall=36.27s
+  [50/500] score=1.0 gen=2048 wall=76.71s
+  [51/500] score=1.0 gen=2048 wall=73.57s
+  [52/500] score=1.0 gen=1356 wall=50.54s
+  [53/500] score=0.0 gen=845 wall=30.91s
+  [54/500] score=1.0 gen=982 wall=36.73s
+  [55/500] score=1.0 gen=2048 wall=77.98s
+  [56/500] score=1.0 gen=712 wall=27.06s
+  [57/500] score=1.0 gen=1222 wall=45.65s
+  [58/500] score=1.0 gen=1172 wall=45.6s
+  [59/500] score=1.0 gen=1271 wall=48.75s
+  [60/500] score=0.0 gen=2048 wall=77.41s
+  [61/500] score=1.0 gen=2048 wall=76.76s
+  [62/500] score=0.0 gen=2048 wall=73.65s
+  [63/500] score=0.0 gen=2048 wall=74.31s
+  [64/500] score=0.0 gen=2048 wall=78.24s
+  [65/500] score=1.0 gen=488 wall=17.7s
+  [66/500] score=1.0 gen=1167 wall=43.64s
+  [67/500] score=1.0 gen=1896 wall=71.16s
+  [68/500] score=0.0 gen=2048 wall=77.11s
+  [69/500] score=1.0 gen=2048 wall=75.68s
+  [70/500] score=1.0 gen=1139 wall=41.52s
+  [71/500] score=0.0 gen=2048 wall=75.49s
+  [72/500] score=1.0 gen=1176 wall=42.78s
+  [73/500] score=0.0 gen=1509 wall=56.57s
+  [74/500] score=1.0 gen=1787 wall=64.49s
+  [75/500] score=0.0 gen=2048 wall=76.84s
+  [76/500] score=1.0 gen=2048 wall=74.78s
+  [77/500] score=1.0 gen=698 wall=25.8s
+  [78/500] score=1.0 gen=2048 wall=76.32s
+  [79/500] score=1.0 gen=986 wall=35.64s
+  [80/500] score=0.0 gen=2048 wall=75.5s
+  [81/500] score=1.0 gen=1742 wall=64.75s
+  [82/500] score=0.0 gen=2048 wall=77.22s
+  [83/500] score=0.0 gen=2048 wall=74.78s
+  [84/500] score=1.0 gen=2048 wall=75.63s
+  [85/500] score=1.0 gen=1172 wall=44.46s
+  [86/500] score=1.0 gen=706 wall=26.44s
+  [87/500] score=1.0 gen=1665 wall=60.9s
+  [88/500] score=0.0 gen=2048 wall=77.04s
+  [89/500] score=0.0 gen=2048 wall=76.35s
+  [90/500] score=0.0 gen=643 wall=25.05s
+  [91/500] score=1.0 gen=1776 wall=67.54s
+  [92/500] score=0.0 gen=2048 wall=77.08s
+  [93/500] score=1.0 gen=1220 wall=45.91s
+  [94/500] score=0.0 gen=2048 wall=76.84s
+  [95/500] score=1.0 gen=1693 wall=61.92s
+  [96/500] score=0.0 gen=2048 wall=74.65s
+  [97/500] score=1.0 gen=650 wall=23.9s
+  [98/500] score=1.0 gen=880 wall=32.66s
+  [99/500] score=0.0 gen=2048 wall=77.23s
+  [100/500] score=0.0 gen=2048 wall=77.44s
+  [101/500] score=0.0 gen=2048 wall=77.24s
+  [102/500] score=1.0 gen=964 wall=36.88s
+  [103/500] score=0.0 gen=2048 wall=76.99s
+  [104/500] score=0.0 gen=2048 wall=77.45s
+  [105/500] score=1.0 gen=1263 wall=47.13s
+  [106/500] score=0.0 gen=1632 wall=62.14s
+  [107/500] score=1.0 gen=1678 wall=63.44s
+  [108/500] score=0.0 gen=2048 wall=79.63s
+  [109/500] score=0.0 gen=2048 wall=77.38s
+  [110/500] score=0.0 gen=2048 wall=77.66s
+  [111/500] score=1.0 gen=1175 wall=45.71s
+  [112/500] score=0.0 gen=2048 wall=77.17s
+  [113/500] score=1.0 gen=1376 wall=49.34s
+  [114/500] score=1.0 gen=2048 wall=73.98s
+  [115/500] score=1.0 gen=1197 wall=44.56s
+  [116/500] score=1.0 gen=1215 wall=44.95s
+  [117/500] score=1.0 gen=766 wall=28.78s
+  [118/500] score=0.0 gen=2048 wall=77.46s
+  [119/500] score=0.0 gen=2048 wall=77.6s
+  [120/500] score=0.0 gen=2048 wall=75.91s
+  [121/500] score=1.0 gen=794 wall=29.56s
+  [122/500] score=1.0 gen=1097 wall=40.41s
+  [123/500] score=0.0 gen=2048 wall=77.65s
+  [124/500] score=0.0 gen=2048 wall=76.61s
+  [125/500] score=1.0 gen=1372 wall=50.34s
+  [126/500] score=0.0 gen=2048 wall=76.98s
+  [127/500] score=0.0 gen=1779 wall=67.97s
+  [128/500] score=0.0 gen=2048 wall=78.23s
+  [129/500] score=0.0 gen=2048 wall=81.11s
+  [130/500] score=0.0 gen=2048 wall=75.21s
+  [131/500] score=1.0 gen=1806 wall=66.78s
+  [132/500] score=1.0 gen=1938 wall=73.85s
+  [133/500] score=0.0 gen=2048 wall=74.9s
+  [134/500] score=1.0 gen=2027 wall=72.76s
+  [135/500] score=1.0 gen=1405 wall=53.27s
+  [136/500] score=0.0 gen=2048 wall=77.37s
+  [137/500] score=1.0 gen=2010 wall=76.49s
+  [138/500] score=0.0 gen=2048 wall=76.27s
+  [139/500] score=0.0 gen=2048 wall=75.46s
+  [140/500] score=1.0 gen=1667 wall=60.72s
+  [141/500] score=1.0 gen=1322 wall=51.11s
+  [142/500] score=0.0 gen=2048 wall=79.39s
+  [143/500] score=1.0 gen=2048 wall=78.73s
+  [144/500] score=1.0 gen=864 wall=33.46s
+  [145/500] score=0.0 gen=2048 wall=78.69s
+  [146/500] score=0.0 gen=972 wall=36.98s
+  [147/500] score=0.0 gen=2048 wall=75.14s
+  [148/500] score=1.0 gen=884 wall=32.53s
+  [149/500] score=1.0 gen=1972 wall=72.25s
+  [150/500] score=0.0 gen=2048 wall=75.22s
+  [151/500] score=0.0 gen=2048 wall=75.27s
+  [152/500] score=0.0 gen=2048 wall=79.08s
+  [153/500] score=0.0 gen=2048 wall=75.21s
+  [154/500] score=0.0 gen=2048 wall=77.65s
+  [155/500] score=0.0 gen=2048 wall=78.36s
+  [156/500] score=0.0 gen=2048 wall=75.74s
+  [157/500] score=0.0 gen=1528 wall=56.04s
+  [158/500] score=1.0 gen=2048 wall=78.0s
+  [159/500] score=0.0 gen=2048 wall=76.72s
+  [160/500] score=1.0 gen=1570 wall=59.74s
+  [161/500] score=1.0 gen=798 wall=30.48s
+  [162/500] score=0.0 gen=2048 wall=75.66s
+  [163/500] score=0.0 gen=2048 wall=77.82s
+  [164/500] score=0.0 gen=2048 wall=77.9s
+  [165/500] score=0.0 gen=1079 wall=41.14s
+  [166/500] score=0.0 gen=2048 wall=79.17s
+  [167/500] score=1.0 gen=804 wall=29.93s
+  [168/500] score=0.0 gen=2048 wall=78.74s
+  [169/500] score=1.0 gen=1145 wall=43.71s
+  [170/500] score=0.0 gen=2048 wall=79.73s
+  [171/500] score=1.0 gen=836 wall=32.93s
+  [172/500] score=1.0 gen=1382 wall=54.5s
+  [173/500] score=0.0 gen=2048 wall=79.73s
+  [174/500] score=1.0 gen=1825 wall=69.98s
+  [175/500] score=0.0 gen=2048 wall=77.86s
+  [176/500] score=0.0 gen=2048 wall=79.88s
+  [177/500] score=0.0 gen=2048 wall=79.38s
+  [178/500] score=1.0 gen=1231 wall=45.51s
+  [179/500] score=0.0 gen=2048 wall=75.21s
+  [180/500] score=1.0 gen=1993 wall=71.47s
+  [181/500] score=0.0 gen=2048 wall=74.38s
+  [182/500] score=1.0 gen=647 wall=23.97s
+  [183/500] score=1.0 gen=2048 wall=75.16s
+  [184/500] score=0.0 gen=2048 wall=76.64s
+  [185/500] score=1.0 gen=649 wall=24.24s
+  [186/500] score=1.0 gen=2048 wall=78.94s
+  [187/500] score=1.0 gen=1068 wall=41.16s
+  [188/500] score=0.0 gen=2048 wall=78.52s
+  [189/500] score=0.0 gen=2048 wall=75.88s
+  [190/500] score=0.0 gen=1654 wall=63.08s
+  [191/500] score=1.0 gen=892 wall=32.93s
+  [192/500] score=1.0 gen=2048 wall=73.69s
+  [193/500] score=1.0 gen=2048 wall=74.71s
+  [194/500] score=0.0 gen=2048 wall=76.12s
+  [195/500] score=1.0 gen=2048 wall=76.72s
+  [196/500] score=1.0 gen=1006 wall=38.58s
+  [197/500] score=0.0 gen=2048 wall=75.25s
+  [198/500] score=0.0 gen=1102 wall=41.34s
+  [199/500] score=1.0 gen=955 wall=36.16s
+  [200/500] score=1.0 gen=1726 wall=65.72s
+  [201/500] score=1.0 gen=2048 wall=75.48s
+  [202/500] score=0.0 gen=2048 wall=76.97s
+  [203/500] score=1.0 gen=1906 wall=72.61s
+  [204/500] score=0.0 gen=2048 wall=77.76s
+  [205/500] score=1.0 gen=1919 wall=71.45s
+  [206/500] score=0.0 gen=1532 wall=56.87s
+  [207/500] score=1.0 gen=552 wall=20.83s
+  [208/500] score=1.0 gen=1668 wall=61.78s
+  [209/500] score=1.0 gen=1903 wall=69.37s
+  [210/500] score=0.0 gen=2048 wall=74.54s
+  [211/500] score=1.0 gen=837 wall=30.13s
+  [212/500] score=1.0 gen=962 wall=34.35s
+  [213/500] score=0.0 gen=2048 wall=77.34s
+  [214/500] score=0.0 gen=2048 wall=78.16s
+  [215/500] score=1.0 gen=1889 wall=70.04s
+  [216/500] score=1.0 gen=1326 wall=47.59s
+  [217/500] score=0.0 gen=2048 wall=75.41s
+  [218/500] score=1.0 gen=810 wall=30.1s
+  [219/500] score=0.0 gen=2048 wall=76.04s
+  [220/500] score=0.0 gen=943 wall=34.99s
+  [221/500] score=0.0 gen=2048 wall=75.41s
+  [222/500] score=0.0 gen=2048 wall=74.89s
+  [223/500] score=0.0 gen=2048 wall=75.89s
+  [224/500] score=0.0 gen=2048 wall=77.31s
+  [225/500] score=1.0 gen=1723 wall=63.27s
+  [226/500] score=1.0 gen=1425 wall=52.86s
+  [227/500] score=0.0 gen=1114 wall=41.85s
+  [228/500] score=0.0 gen=2048 wall=77.0s
+  [229/500] score=1.0 gen=1255 wall=45.59s
+  [230/500] score=0.0 gen=2048 wall=76.07s
+  [231/500] score=1.0 gen=2048 wall=77.69s
+  [232/500] score=0.0 gen=2048 wall=76.81s
+  [233/500] score=0.0 gen=1266 wall=49.48s
+  [234/500] score=1.0 gen=2048 wall=77.67s
+  [235/500] score=0.0 gen=1878 wall=69.89s
+  [236/500] score=0.0 gen=2048 wall=77.67s
+  [237/500] score=1.0 gen=1680 wall=63.92s
+  [238/500] score=1.0 gen=2048 wall=77.94s
+  [239/500] score=0.0 gen=2048 wall=78.35s
+  [240/500] score=0.0 gen=2048 wall=73.97s
+  [241/500] score=0.0 gen=2048 wall=77.46s
+  [242/500] score=0.0 gen=2048 wall=79.12s
+  [243/500] score=1.0 gen=1141 wall=44.2s
+  [244/500] score=1.0 gen=2048 wall=77.98s
+  [245/500] score=0.0 gen=2048 wall=80.29s
+  [246/500] score=1.0 gen=640 wall=23.18s
+  [247/500] score=0.0 gen=1728 wall=67.21s
+  [248/500] score=0.0 gen=2048 wall=77.62s
+  [249/500] score=1.0 gen=2048 wall=79.21s
+  [250/500] score=1.0 gen=1499 wall=54.51s
+  [251/500] score=0.0 gen=2048 wall=77.69s
+  [252/500] score=1.0 gen=1610 wall=59.19s
+  [253/500] score=0.0 gen=638 wall=24.25s
+  [254/500] score=1.0 gen=1560 wall=59.16s
+  [255/500] score=0.0 gen=1496 wall=55.7s
+  [256/500] score=0.0 gen=1746 wall=65.55s
+  [257/500] score=0.0 gen=1265 wall=47.06s
+  [258/500] score=1.0 gen=1321 wall=49.89s
+  [259/500] score=1.0 gen=845 wall=31.58s
+  [260/500] score=0.0 gen=1832 wall=71.24s
+  [261/500] score=0.0 gen=2048 wall=73.21s
+  [262/500] score=1.0 gen=809 wall=29.2s
+  [263/500] score=1.0 gen=1132 wall=41.54s
+  [264/500] score=0.0 gen=2048 wall=75.82s
+  [265/500] score=1.0 gen=1151 wall=42.15s
+  [266/500] score=1.0 gen=1747 wall=64.21s
+  [267/500] score=0.0 gen=2048 wall=75.75s
+  [268/500] score=1.0 gen=1424 wall=52.79s
+  [269/500] score=1.0 gen=1036 wall=38.67s
+  [270/500] score=1.0 gen=1161 wall=43.68s
+  [271/500] score=0.0 gen=2048 wall=77.7s
+  [272/500] score=0.0 gen=2048 wall=78.85s
+  [273/500] score=1.0 gen=1133 wall=43.36s
+  [274/500] score=0.0 gen=2048 wall=77.79s
+  [275/500] score=1.0 gen=1259 wall=47.8s
+  [276/500] score=0.0 gen=2048 wall=78.41s
+  [277/500] score=1.0 gen=1329 wall=50.48s
+  [278/500] score=1.0 gen=1159 wall=44.07s
+  [279/500] score=0.0 gen=2048 wall=77.68s
+  [280/500] score=1.0 gen=1655 wall=62.62s
+  [281/500] score=0.0 gen=2048 wall=78.5s
+  [282/500] score=1.0 gen=2048 wall=77.36s
+  [283/500] score=1.0 gen=1089 wall=40.46s
+  [284/500] score=0.0 gen=2048 wall=75.22s
+  [285/500] score=0.0 gen=2048 wall=75.93s
+  [286/500] score=0.0 gen=2048 wall=77.04s
+  [287/500] score=0.0 gen=2048 wall=78.3s
+  [288/500] score=0.0 gen=2048 wall=75.19s
+  [289/500] score=0.0 gen=2048 wall=75.03s
+  [290/500] score=1.0 gen=1667 wall=61.73s
+  [291/500] score=0.0 gen=2048 wall=76.88s
+  [292/500] score=0.0 gen=2048 wall=77.73s
+  [293/500] score=0.0 gen=1904 wall=72.02s
+  [294/500] score=0.0 gen=2048 wall=78.0s
+  [295/500] score=0.0 gen=2048 wall=76.9s
+  [296/500] score=0.0 gen=2048 wall=75.74s
+  [297/500] score=1.0 gen=2048 wall=73.63s
+  [298/500] score=1.0 gen=1992 wall=72.65s
+  [299/500] score=0.0 gen=2048 wall=76.99s
+  [300/500] score=1.0 gen=1044 wall=39.08s
+  [301/500] score=0.0 gen=2048 wall=76.22s
+  [302/500] score=0.0 gen=2048 wall=76.03s
+  [303/500] score=0.0 gen=2048 wall=76.32s
+  [304/500] score=1.0 gen=2048 wall=76.27s
+  [305/500] score=0.0 gen=1716 wall=64.04s
+  [306/500] score=0.0 gen=2048 wall=77.13s
+  [307/500] score=1.0 gen=2048 wall=76.3s
+  [308/500] score=0.0 gen=2048 wall=75.34s
+  [309/500] score=0.0 gen=2048 wall=78.01s
+  [310/500] score=1.0 gen=1600 wall=59.25s
+  [311/500] score=0.0 gen=2048 wall=75.74s
+  [312/500] score=1.0 gen=887 wall=33.13s
+  [313/500] score=1.0 gen=932 wall=34.79s
+  [314/500] score=1.0 gen=1233 wall=46.16s
+  [315/500] score=0.0 gen=2048 wall=76.38s
+  [316/500] score=1.0 gen=1862 wall=70.79s
+  [317/500] score=0.0 gen=2048 wall=77.28s
+  [318/500] score=0.0 gen=1455 wall=54.85s
+  [319/500] score=1.0 gen=833 wall=32.03s
+  [320/500] score=0.0 gen=2048 wall=75.71s
+  [321/500] score=1.0 gen=1341 wall=49.58s
+  [322/500] score=1.0 gen=982 wall=35.91s
+  [323/500] score=0.0 gen=2048 wall=76.31s
+  [324/500] score=0.0 gen=2048 wall=76.42s
+  [325/500] score=1.0 gen=1416 wall=51.77s
+  [326/500] score=0.0 gen=2048 wall=77.58s
+  [327/500] score=0.0 gen=2048 wall=77.16s
+  [328/500] score=0.0 gen=2048 wall=75.07s
+  [329/500] score=1.0 gen=682 wall=24.98s
+  [330/500] score=1.0 gen=2048 wall=74.39s
+  [331/500] score=0.0 gen=2048 wall=73.39s
+  [332/500] score=0.0 gen=2048 wall=75.28s
+  [333/500] score=0.0 gen=2048 wall=77.78s
+  [334/500] score=1.0 gen=1156 wall=43.61s
+  [335/500] score=0.0 gen=2048 wall=78.92s
+  [336/500] score=1.0 gen=1467 wall=53.82s
+  [337/500] score=1.0 gen=1552 wall=57.58s
+  [338/500] score=0.0 gen=1338 wall=48.28s
+  [339/500] score=0.0 gen=2048 wall=77.05s
+  [340/500] score=0.0 gen=2048 wall=78.18s
+  [341/500] score=1.0 gen=2005 wall=75.22s
+  [342/500] score=1.0 gen=1134 wall=42.8s
+  [343/500] score=1.0 gen=1349 wall=50.55s
+  [344/500] score=1.0 gen=1432 wall=53.09s
+  [345/500] score=1.0 gen=946 wall=36.01s
+  [346/500] score=1.0 gen=1826 wall=72.03s
+  [347/500] score=1.0 gen=1249 wall=47.06s
+  [348/500] score=1.0 gen=2013 wall=76.16s
+  [349/500] score=0.0 gen=2048 wall=76.58s
+  [350/500] score=1.0 gen=2048 wall=75.57s
+  [351/500] score=0.0 gen=2048 wall=75.09s
+  [352/500] score=0.0 gen=2048 wall=74.85s
+  [353/500] score=1.0 gen=1370 wall=50.31s
+  [354/500] score=1.0 gen=1293 wall=47.64s
+  [355/500] score=0.0 gen=2048 wall=77.86s
+  [356/500] score=1.0 gen=2048 wall=76.01s
+  [357/500] score=0.0 gen=2048 wall=76.68s
+  [358/500] score=0.0 gen=2048 wall=78.12s
+  [359/500] score=1.0 gen=2048 wall=76.16s
+  [360/500] score=0.0 gen=2048 wall=77.1s
+  [361/500] score=0.0 gen=2048 wall=76.56s
+  [362/500] score=0.0 gen=1160 wall=43.82s
+  [363/500] score=1.0 gen=981 wall=36.21s
+  [364/500] score=1.0 gen=2048 wall=77.68s
+  [365/500] score=0.0 gen=2048 wall=74.04s
+  [366/500] score=0.0 gen=2048 wall=76.69s
+  [367/500] score=1.0 gen=883 wall=32.48s
+  [368/500] score=1.0 gen=1545 wall=58.17s
+  [369/500] score=0.0 gen=2048 wall=76.86s
+  [370/500] score=1.0 gen=999 wall=37.4s
+  [371/500] score=0.0 gen=2048 wall=73.46s
+  [372/500] score=0.0 gen=2048 wall=77.88s
+  [373/500] score=1.0 gen=2048 wall=74.82s
+  [374/500] score=1.0 gen=423 wall=15.37s
+  [375/500] score=1.0 gen=2048 wall=74.98s
+  [376/500] score=1.0 gen=2048 wall=74.1s
+  [377/500] score=0.0 gen=2048 wall=78.65s
+  [378/500] score=1.0 gen=2048 wall=76.99s
+  [379/500] score=0.0 gen=2048 wall=77.53s
+  [380/500] score=0.0 gen=2048 wall=75.7s
+  [381/500] score=0.0 gen=2048 wall=75.47s
+  [382/500] score=0.0 gen=2048 wall=76.3s
+  [383/500] score=0.0 gen=1761 wall=64.03s
+  [384/500] score=1.0 gen=785 wall=28.77s
+  [385/500] score=0.0 gen=2048 wall=80.7s
+  [386/500] score=1.0 gen=1550 wall=58.28s
+  [387/500] score=1.0 gen=737 wall=28.25s
+  [388/500] score=0.0 gen=1473 wall=52.84s
+  [389/500] score=0.0 gen=2048 wall=78.44s
+  [390/500] score=0.0 gen=2048 wall=80.05s
+  [391/500] score=0.0 gen=2048 wall=78.89s
+  [392/500] score=0.0 gen=2048 wall=77.95s
+  [393/500] score=0.0 gen=1222 wall=48.2s
+  [394/500] score=0.0 gen=2048 wall=78.18s
+  [395/500] score=1.0 gen=1956 wall=74.47s
+  [396/500] score=0.0 gen=2048 wall=75.5s
+  [397/500] score=1.0 gen=1462 wall=54.65s
+  [398/500] score=0.0 gen=2048 wall=76.84s
+  [399/500] score=1.0 gen=625 wall=24.02s
+  [400/500] score=0.0 gen=2048 wall=76.17s
+  [401/500] score=0.0 gen=2048 wall=74.98s
+  [402/500] score=1.0 gen=1938 wall=74.91s
+  [403/500] score=0.0 gen=2048 wall=77.84s
+  [404/500] score=1.0 gen=761 wall=27.4s
+  [405/500] score=1.0 gen=917 wall=34.31s
+  [406/500] score=1.0 gen=1450 wall=56.59s
+  [407/500] score=1.0 gen=1097 wall=42.21s
+  [408/500] score=0.0 gen=2048 wall=76.79s
+  [409/500] score=0.0 gen=2048 wall=77.85s
+  [410/500] score=1.0 gen=1819 wall=66.09s
+  [411/500] score=1.0 gen=573 wall=20.71s
+  [412/500] score=0.0 gen=2048 wall=74.53s
+  [413/500] score=1.0 gen=579 wall=21.15s
+  [414/500] score=1.0 gen=1370 wall=53.12s
+  [415/500] score=0.0 gen=2048 wall=79.45s
+  [416/500] score=0.0 gen=2048 wall=78.5s
+  [417/500] score=1.0 gen=2045 wall=76.36s
+  [418/500] score=1.0 gen=2048 wall=76.31s
+  [419/500] score=0.0 gen=2048 wall=77.23s
+  [420/500] score=0.0 gen=2048 wall=77.5s
+  [421/500] score=0.0 gen=2048 wall=78.42s
+  [422/500] score=0.0 gen=2048 wall=79.19s
+  [423/500] score=0.0 gen=2048 wall=77.03s
+  [424/500] score=1.0 gen=1291 wall=49.63s
+  [425/500] score=0.0 gen=2048 wall=78.55s
+  [426/500] score=1.0 gen=1543 wall=58.02s
+  [427/500] score=1.0 gen=879 wall=34.11s
+  [428/500] score=0.0 gen=2048 wall=78.44s
+  [429/500] score=0.0 gen=2048 wall=76.72s
+  [430/500] score=1.0 gen=579 wall=22.18s
+  [431/500] score=0.0 gen=2048 wall=77.05s
+  [432/500] score=0.0 gen=2048 wall=79.13s
+  [433/500] score=0.0 gen=2048 wall=76.04s
+  [434/500] score=1.0 gen=1560 wall=58.78s
+  [435/500] score=1.0 gen=1945 wall=73.73s
+  [436/500] score=1.0 gen=2048 wall=77.7s
+  [437/500] score=1.0 gen=1713 wall=64.38s
+  [438/500] score=1.0 gen=1198 wall=45.58s
+  [439/500] score=1.0 gen=2048 wall=77.82s
+  [440/500] score=1.0 gen=1344 wall=50.78s
+  [441/500] score=1.0 gen=840 wall=31.37s
+  [442/500] score=1.0 gen=1224 wall=44.52s
+  [443/500] score=1.0 gen=826 wall=31.2s
+  [444/500] score=0.0 gen=2048 wall=74.73s
+  [445/500] score=0.0 gen=2048 wall=75.62s
+  [446/500] score=1.0 gen=2048 wall=74.84s
+  [447/500] score=1.0 gen=1055 wall=37.58s
+  [448/500] score=1.0 gen=2048 wall=78.07s
+  [449/500] score=1.0 gen=1221 wall=45.42s
+  [450/500] score=0.0 gen=2048 wall=73.88s
+  [451/500] score=0.0 gen=2048 wall=75.31s
+  [452/500] score=1.0 gen=1576 wall=58.74s
+  [453/500] score=1.0 gen=1505 wall=57.71s
+  [454/500] score=0.0 gen=2048 wall=76.49s
+  [455/500] score=1.0 gen=882 wall=33.19s
+  [456/500] score=0.0 gen=2048 wall=76.65s
+  [457/500] score=1.0 gen=594 wall=22.7s
+  [458/500] score=1.0 gen=2048 wall=78.0s
+  [459/500] score=0.0 gen=2048 wall=77.51s
+  [460/500] score=0.0 gen=2048 wall=75.77s
+  [461/500] score=1.0 gen=1668 wall=62.66s
+  [462/500] score=0.0 gen=2048 wall=77.57s
+  [463/500] score=1.0 gen=1069 wall=40.47s
+  [464/500] score=1.0 gen=2048 wall=77.04s
+  [465/500] score=1.0 gen=2048 wall=75.65s
+  [466/500] score=0.0 gen=2048 wall=78.28s
+  [467/500] score=0.0 gen=2048 wall=77.36s
+  [468/500] score=1.0 gen=1318 wall=49.63s
+  [469/500] score=0.0 gen=2048 wall=76.73s
+  [470/500] score=0.0 gen=2048 wall=81.06s
+  [471/500] score=1.0 gen=954 wall=35.22s
+  [472/500] score=1.0 gen=1408 wall=52.33s
+  [473/500] score=0.0 gen=2048 wall=75.92s
+  [474/500] score=1.0 gen=2048 wall=75.99s
+  [475/500] score=0.0 gen=2048 wall=77.46s
+  [476/500] score=1.0 gen=1106 wall=41.06s
+  [477/500] score=0.0 gen=2048 wall=76.43s
+  [478/500] score=0.0 gen=2048 wall=76.26s
+  [479/500] score=1.0 gen=2048 wall=74.62s
+  [480/500] score=1.0 gen=2048 wall=74.8s
+  [481/500] score=0.0 gen=2048 wall=77.49s
+  [482/500] score=0.0 gen=2048 wall=76.48s
+  [483/500] score=0.0 gen=2048 wall=76.56s
+  [484/500] score=0.0 gen=2048 wall=75.92s
