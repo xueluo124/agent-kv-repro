@@ -16,6 +16,12 @@ patches/
   rocketkv.patch       对 NVlabs/RocketKV 的修改（本地模型路径、login 修复等，9 文件）
   kvcache-factory.patch  对 Zefan-Cai/KVCache-Factory 的修改（3 文件）
   ml-epicache.patch    对 apple/ml-epicache 的修改（csrc/build.py）
+  ml-epicache-convert.patch  convert 脚本 tokenizer 改本地路径（LoCoMo/RealTalk）
+scripts/
+  run_ablation.py      控制变量评测调度器（8 卡动态槽位 + 断点续跑）
+  aggregate_ablation.py  结果聚合（LB_avg_15/13 + 显存/延迟/吞吐/压缩率）
+scbench/
+  run_scbench.py       SCBench 评测入口（load_data 已改本地路径）
 results/               结果数据：控制变量 ablation CSV、MATH-500 FullKV 结果与日志
 docs/实验日志/          00~16 全量实验日志（环境、踩坑、数字出处）
 ```
@@ -69,8 +75,14 @@ bash scripts/run_bfcl.sh    # BFCL multi_turn_base
 ```bash
 git clone https://github.com/NVlabs/RocketKV && cd RocketKV && git apply ../../patches/rocketkv.patch
 git clone https://github.com/Zefan-Cai/KVCache-Factory && cd KVCache-Factory && git apply ../../patches/kvcache-factory.patch
-git clone https://github.com/apple/ml-epicache && cd ml-epicache && git apply ../../patches/ml-epicache.patch
+git clone https://github.com/apple/ml-epicache && cd ml-epicache && git apply ../../patches/ml-epicache.patch ../../patches/ml-epicache-convert.patch
 ```
+
+### 控制变量评测（开销 vs 成效）
+
+- `scripts/run_ablation.py`：在 8 卡并行跑 (method, budget, dataset) 组合（baseline/topk/rocket × 4 档 budget × LB 16 数据集，144 组合），RocketKV 官方实现 + `venv_rocketkv`。
+- `scripts/aggregate_ablation.py`：聚合出 `results/ablation_*.csv`（LB_avg_15/13、峰值显存、总延迟、decode 吞吐、压缩率）。
+- SCBench：`scbench/run_scbench.py`（load_data 已改本地路径），其余文件取自 SCBench 上游仓库。
 
 复现所用上游版本：RocketKV @ `63637c8`、KVCache-Factory @ `68cd955`、ml-epicache @ `e3b31e4`、tau2-bench @ `b7ea907`（本地浅克隆记录的版本号）。
 
@@ -80,6 +92,11 @@ git clone https://github.com/apple/ml-epicache && cd ml-epicache && git apply ..
 - GPQA 数据 gated（需 HF token）未下载；FRAMES 的 Wikipedia 直连不可达，用缓存方案替代。
 - EpiCache 官方 GPT 评分未跑（需 API key），RealTalk 报告的是 run_epicache.py 内部 F1 代理分。
 - τ²-bench 原始仿真产物（73M task.log / llm_debug）未入库，需要可单独提供。
+
+## 同步状态（2026-12 服务器只读审计）
+
+- `/data/xule/kv_workspace/{agentkv,rocketkv,commitkv}` 与本仓库代码逐文件一致（远端无多余代码文件）。
+- `scripts/`、`scbench/`、`ml-epicache-convert.patch`、`results/math500/math500_fullkv_4096.json` 为审计中从服务器恢复的本地缺失文件；EpiCache 部分经 `docker cp` 从已停止容器 `xule_kv` 只读恢复，未重启容器、未影响他人任务。
 
 ## 许可
 

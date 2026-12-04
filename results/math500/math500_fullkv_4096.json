@@ -1,0 +1,38 @@
+{
+  "benchmark": "math500",
+  "method": "fullkv",
+  "accuracy": 0.6,
+  "n": 5,
+  "results": [
+    {
+      "idx": 0,
+      "score": 1.0,
+      "wall_clock": 49.19,
+      "n_gen": 1460
+    },
+    {
+      "idx": 1,
+      "score": 0.0,
+      "wall_clock": 124.39,
+      "n_gen": 4096
+    },
+    {
+      "idx": 2,
+      "score": 0.0,
+      "wall_clock": 73.84,
+      "n_gen": 2478
+    },
+    {
+      "idx": 3,
+      "score": 1.0,
+      "wall_clock": 52.15,
+      "n_gen": 1691
+    },
+    {
+      "idx": 4,
+      "score": 1.0,
+      "wall_clock": 87.51,
+      "n_gen": 2877
+    }
+  ]
+}

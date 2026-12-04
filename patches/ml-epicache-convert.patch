@@ -1,0 +1,22 @@
+--- a/data/locomo/convert_locomo.py
++++ b/data/locomo/convert_locomo.py
+@@ -84,7 +84,7 @@
+     scbench_data = []
+     total_skipped = 0
+     # tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-3B-Instruct")
+-    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-7B-Instruct")
++    tokenizer = AutoTokenizer.from_pretrained("/workspace/models/Qwen2.5-7B-Instruct")
+     total_conv_length = 0
+ 
+     for conv_idx, conversation in enumerate(locomo_data):
+--- a/data/realtalk/convert_realtalk.py
++++ b/data/realtalk/convert_realtalk.py
+@@ -81,7 +81,7 @@
+     """
+     print(f"Loading RealTalk data from: {realtalk_path}")
+     # tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-3B-Instruct")
+-    tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-3B-Instruct")
++    tokenizer = AutoTokenizer.from_pretrained("/workspace/models/Qwen2.5-7B-Instruct")
+     with open(realtalk_path, 'r') as f:
+         realtalk_data = json.load(f)
+     
